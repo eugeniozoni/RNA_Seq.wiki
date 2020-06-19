@@ -3,6 +3,9 @@ The raw data from the GEO repository can be consulted [here](https://www.ncbi.nl
 
 ## Copy the data to the cluster
 After making the relevant folders that you want to give to your project, you can download that data to the ubelix cluster by loading the **sratoolkit** module and using the *fastq-dump* function. Save the script below as *fastq.sh* bash script. 
+
+More info on the **sratoolkit** are available [**here**](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/).
+
 ``` 
 module add vital-it/7
 module add UHTS/Analysis/sratoolkit/2.9.6.1
