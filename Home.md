@@ -1,0 +1,10 @@
+# Download the raw data
+The raw data from the GEO repository can be consulted [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103990). The complete description of the study, the samples used and the design of the experiment is reported in the GEO page.
+
+## Copy the data to the cluster
+After making the relevant folders that you want to give to your project, you can download that data to the ubelix cluster by loading the **sratoolkit** module and using the *fastq-dump* function. Save the script below as bash script and make it executable. 
+``` 
+module add vital-it/7
+module add UHTS/Analysis/sratoolkit/2.9.6.1
+fastq-dump --split-3 $1 -O $HOME/bladder_fastq
+```
