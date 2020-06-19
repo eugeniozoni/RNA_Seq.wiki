@@ -1,1 +1,1 @@
-Welcome to the RNA_Seq wiki!
+See the section of your interest by navigating the menu on the right.
