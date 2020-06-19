@@ -2,9 +2,20 @@
 The raw data from the GEO repository can be consulted [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103990). The complete description of the study, the samples used and the design of the experiment is reported in the GEO page.
 
 ## Copy the data to the cluster
-After making the relevant folders that you want to give to your project, you can download that data to the ubelix cluster by loading the **sratoolkit** module and using the *fastq-dump* function. Save the script below as bash script and make it executable. 
+After making the relevant folders that you want to give to your project, you can download that data to the ubelix cluster by loading the **sratoolkit** module and using the *fastq-dump* function. Save the script below as *fastq.sh* bash script. 
 ``` 
 module add vital-it/7
 module add UHTS/Analysis/sratoolkit/2.9.6.1
 fastq-dump --split-3 $1 -O $HOME/bladder_fastq
 ```
+Create a .txt file that looks like [this](). Then you can call the script above by making executable the following bash lines. This will download all the .SRR files in the *ncbi* folder that will be created by the *fastq-dump* function.
+```
+#!/bin/bash
+# for every SRR in the list of SRRs file
+for srr in $(cat ~/SRR_list/SRR_Acc_List.txt)
+do
+# call the bash script that does the fastq dump, passing it the SRR number next in file
+sbatch fastq.sh $srr
+done
+```
+
