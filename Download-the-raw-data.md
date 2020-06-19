@@ -8,7 +8,7 @@ module add vital-it/7
 module add UHTS/Analysis/sratoolkit/2.9.6.1
 fastq-dump --split-3 $1 -O $HOME/bladder_fastq
 ```
-Create a .txt file that looks like [this](). Then you can call the script above by making executable the following bash lines. This will download all the .SRR files in the *ncbi* folder that will be created by the *fastq-dump* function.
+Create a list of SRR accession (one accession SRR ID per line and save as .txt). Then you can call the script above by making executable the following bash lines. This will download all the .SRR files in the *ncbi* folder that will be created by the *fastq-dump* function.
 ```
 #!/bin/bash
 # for every SRR in the list of SRRs file
